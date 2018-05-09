@@ -188,7 +188,18 @@ default            192.168.21.1       UGSc           39        3     en0
     + 다운로드 받은 `.ovpn` 파일 지정
     + 잗오적으로 `.crt`, `.key` 등 파일이 생성됩니다
 
-* **check validation**
+- Check routing table after VPN connected
+tunnel (`tun0`) 생성된 것을 확인하다:
+```
+# ip route
+0.0.0.0/1 via 192.168.255.5 dev tun0
+default via 192.168.26.1 dev enp6s0 proto static metric 100
+default via 172.16.64.1 dev wlp7s0 proto dhcp metric 600
+10.0.0.0/16 via 192.168.255.5 dev tun0
+```
+
+
+### VPN 연결 check validation
 
 > OpenVPN 환경 설정이 성공하면 Private IP를 이용하여 서버에 SSH로 연결이 가능해진다.
 
