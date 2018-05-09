@@ -25,5 +25,5 @@ secret_key = ********
 EC2에 SSH로 접근하기 위한 키를 설정한다.
 
 ```bash
-$ cp ~/path/to/key.pem inventories/platform/files/platform.pem
+$ cp ~/path/to/key.pem ... ansible/inventories/platform/files/platform.pem
 ```
