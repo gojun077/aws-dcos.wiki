@@ -1,7 +1,7 @@
 * [[ 1. Install Docker | C00-Common#1-install-docker]]
   * [[ 1-A. Ansible | C00-Common#1-a-ansible ]]
   * [[ 1-B. Manual | C00-Common#1-b-manual ]]
-* [[ 2. INSTALL
+* [[ 2. INSTALL | C00-Common#2-]]
 
 ---
 
@@ -9,7 +9,7 @@
 
 ## 1-A. Ansible
 
-[dcos/roles/common/tasks/install-docker.yml](https://github.com/ghilbut/ansible/blob/master/dcos/roles/common/tasks/install-docker.yml)
+[dcos/roles/common/tasks/install-docker.yml](https://github.com/gojun077/aws-dcos/blob/master/ansible/roles/common/tasks/install-docker.yml)
 
 ## 1-B. Manual
 
@@ -22,7 +22,7 @@ $ sudo vi /etc/fstab
 ...
 /mnt/docker.disk.image    /var/lib/docker    ext4    defaults    1 2
 
-# install docker 
+# install docker
 $ sudo yum install -y https://download.docker.com/linux/centos/7/x86_64/stable/Packages/docker-ce-18.03.0.ce-1.el7.centos.x86_64.rpm
 
 # make using overlay2
@@ -42,4 +42,4 @@ $ sudo usermod -aG docker centos
 
 ---
 
-# 2. 
+# 2. Manual Install
