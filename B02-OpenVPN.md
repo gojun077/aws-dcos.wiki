@@ -8,10 +8,10 @@
 
 ```bash
 # create ec2 instance
-$ ansible-playbook -i inventories/{role}/ -e zone={zone} openvpn-create.yml
+$ ansible-playbook -i inventories/platform/ -e zone=a openvpn-create.yml
 
 # setup docker environment
-$ ansible-playbook -i inventories/{role}/ -e zone={zone} openvpn-docker.yml
+$ ansible-playbook -i inventories/platform/ -e zone=a openvpn-docker.yml
 ```
 
 ### 1-A2. Remove OpenVPN
@@ -19,7 +19,7 @@ $ ansible-playbook -i inventories/{role}/ -e zone={zone} openvpn-docker.yml
 > OpenVPN을 제거한다.
 
 ```bash
-$ ansible-playbook -i inventories/{role}/ -e zone={zone} openvpn-remove.yml
+$ ansible-playbook -i inventories/platform/ -e zone=a openvpn-remove.yml
 ```
 
 ---
@@ -41,7 +41,7 @@ $
 * **Connect to openvpn server via ssh**
 
 ```bash
-$ ssh -i inventories/{role}/files/{ssh_key} ubuntu@{openvpn_public_ip}
+$ ssh -i inventories/platform/files/platform.pem ubuntu@{openvpn_public_ip}
 ```
 
 * **Set system environments**
@@ -58,7 +58,7 @@ $ echo $OVPN_DATA
 * **Set openvpn environment**
 
 ```bash
-$ docker run -v $OVPN_DATA:/etc/openvpn --rm kylemanna/openvpn:2.4 ovpn_genconfig -u udp://{hostname}
+$ docker run -v $OVPN_DATA:/etc/openvpn --rm kylemanna/openvpn:2.4 ovpn_genconfig -u udp://{public_hostname}
 $ docker run -v $OVPN_DATA:/etc/openvpn --rm -it kylemanna/openvpn:2.4 ovpn_initpki
 ...
 Enter PEM pass phrase: ********
@@ -73,8 +73,8 @@ Enter pass phrase for /etc/openvpn/pki/private/ca.key: ********
 
 * **Modify server configuration for client**
 
-> **block-outside-dns** 옵션을 비활성화 하고, 라우팅 경로를 VPC 범위로 제한한다.  
-> **10.0.0.0/16**(_10.0.0.0 255.255.0.0_)은 **샘플 VPC**의 **CIDR** 값이다.  
+> **block-outside-dns** 옵션을 비활성화 하고, 라우팅 경로를 VPC 범위로 제한한다.
+> **10.0.0.0/16**(_10.0.0.0 255.255.0.0_)은 **샘플 VPC**의 **CIDR** 값이다.
 > 아래의 **route** 값은 자신의 **VPC CIDR** 값에 맞추어 설정하도록 한다.
 
 ```bash
@@ -98,11 +98,11 @@ $ docker run -v $OVPN_DATA:/etc/openvpn -d -p 1194:1194/udp --cap-add=NET_ADMIN 
 * **Create client setting file**
 
 ```bash
-$ docker run -v $OVPN_DATA:/etc/openvpn --rm -it kylemanna/openvpn:2.4 easyrsa build-client-full {name} nopass
+$ docker run -v $OVPN_DATA:/etc/openvpn --rm -it kylemanna/openvpn:2.4 easyrsa build-client-full pj nopass
 ...
 Enter pass phrase for /etc/openvpn/pki/private/ca.key: ********
 
-$ docker run -v $OVPN_DATA:/etc/openvpn --rm kylemanna/openvpn:2.4 ovpn_getclient {name} > {name}.ovpn
+$ docker run -v $OVPN_DATA:/etc/openvpn --rm kylemanna/openvpn:2.4 ovpn_getclient pj > pj.ovpn
 ```
 
 ## 2-B. Install and Run Client
@@ -171,6 +171,22 @@ default            192.168.21.1       UGSc           39        3     en0
 239.255.255.250    1:0:5e:7f:ff:fa    UHmLWI          0       12     en0
 255.255.255.255/32 link#5             UCS             0        0     en0
 ```
+
+### 2-B2 OpenVPN on Ubuntu
+
+- Download .ovpn file you generated on your EC2 instance
+  + `scp -i ~/.ssh/mykey.pem ubuntu@1.2.3.4:me.ovpn .`
+
+- install openvpn plugin for NetworkManager
+  + `sudo apt install network-manager-openvpn network-manager-openvpn-gnome`
+
+- 접속하기
+  + 수동 `sudo openvpn --config /path/to/file.ovpn`
+  + 자동 Network Manager GUI 이용
+    + Config -> Network -> VPN "+" 누르고
+    + "Import a saved VPN configuration" 선택
+    + 다운로드 받은 `.ovpn` 파일 지정
+    + 잗오적으로 `.crt`, `.key` 등 파일이 생성됩니다
 
 * **check validation**
 
