@@ -1,6 +1,6 @@
 네트워크 환경을 만들기에 앞서 아래와 같은 경로와 이름으로 INI 파일을 하나 만든다.
 
-**inventories/{role}/files/aws.ini**
+**... ansible/inventories/platform/files/aws.ini**
 
 파일의 내용은 아래와 같다.
 AWS에 VPC 환경과 EC2 인스턴스들을 만들수 있는 권한이 있는 AMI에 대한 키를 입력한다.
