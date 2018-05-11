@@ -2,10 +2,10 @@
 
 ```bash
 # create aws ec2 instances
-$ ansible-playbook -i inventories/{{name}}/ -e zone={{zone}} ec2-haproxy.yml
+$ ansible-playbook -i inventories/platform/ -e zone=a ec2-haproxy.yml
 
 # install haproxy for DC/OS environments
-$ ansible-playbook -i inventories/{{zone}}/ -e zone={{zone}} install-haproxy.yml
+$ ansible-playbook -i inventories/platform/ -e zone=a install-haproxy.yml
 ```
 
 ---
