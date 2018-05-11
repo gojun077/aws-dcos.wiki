@@ -6,7 +6,7 @@
 ---
 
 # 1. Install Docker
-
+이 repo 대다수의 플레이북에서 아래 것이 호출된다
 ## 1-A. Ansible
 
 [dcos/roles/common/tasks/install-docker.yml](https://github.com/gojun077/aws-dcos/blob/master/ansible/roles/common/tasks/install-docker.yml)
