@@ -2,10 +2,10 @@
 
 ```bash
 # create aws ec2 instances
-$ ansible-playbook -i inventories/{{name}}/ -e zone={{zone}} ec2-dcos-bootstrap.yml
+$ ansible-playbook -i inventories/platform/ -e zone=a ec2-dcos-bootstrap.yml
 
 # install DC/OS bootstrap
-$ ansible-playbook -i inventories/{{name}}/ -e zone={{zone}} install-dcos-bootstrap.yml
+$ ansible-playbook -i inventories/platform/ -e zone=a install-dcos-bootstrap.yml
 ```
 
 ---
@@ -94,7 +94,7 @@ resolvers:
 - 8.8.8.8
 - 10.0.0.2
 ssh_user: centos
-EOF 
+EOF
 
 # download generation script
 $ cd /home/centos/dcos/bootstrap
