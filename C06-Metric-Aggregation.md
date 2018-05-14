@@ -17,16 +17,16 @@
 
 ```bash
 # create aws ec2 instances
-$ ansible-playbook -i inventories/{{name}}/ -e zone={{zone}} ec2-dcos-influxdb.yml
+$ ansible-playbook -i inventories/platform/ -e zone=a ec2-dcos-influxdb.yml
 
 # install influxdb on DC/OS agent
-$ ansible-playbook -i inventories/{{name}}/ -e zone={{zone}} install-dcos-influxdb.yml
+$ ansible-playbook -i inventories/platform/ -e zone=a install-dcos-influxdb.yml
 ```
 
 ## 1-B. Manual
 
 ```bash
-$ 
+$
 ```
 
 ## 1-C. Create Database and User
@@ -65,7 +65,7 @@ $ ansible-playbook -i inventories/{{name}}/ -e zone={{zone}} install-dcos-grafan
 ## 2-B. Manual
 
 ```bash
-$ 
+$
 ```
 
 ---
@@ -81,5 +81,5 @@ $ ansible-playbook -i inventories/{{name}}/ -e zone={{zone}} install-dcos-telegr
 ## 3-B. Manual
 
 ```bash
-$ 
+$
 ```
