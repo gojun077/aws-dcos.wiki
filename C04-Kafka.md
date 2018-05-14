@@ -55,10 +55,10 @@ $ ansible-playbook -i inventories/platform/ -e zone=a install-kafka.yml
 ## B-?. Create Topics
 
 ```bash
-# create topic named telefraf-system-v1
+# create topic named telegraf-system-v1
 $ kafka-topics.sh --create --partitions 2 --replication-factor 3 --topic telegraf-system-v1 --zookeeper {zookeeper address}:2181/kafka/default
 
-# create topic named telefraf-infra-v1
+# create topic named telegraf-infra-v1
 $ kafka-topics.sh --create --partitions 2 --replication-factor 3 --topic telegraf-infra-v1 --zookeeper {zookeeper address}:2181/kafka/default
 
 # create topic named filebeat-dcos-v1
