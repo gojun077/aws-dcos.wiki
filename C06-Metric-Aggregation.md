@@ -34,6 +34,9 @@ $
 ```bash
 # create database and users manually
 $ docker run --rm -it influxdb:1.5.2 influx -host <hostname>
+OR
+$ docker exec -it <container name> /bin/bash
+$ influx
 >
 > CREATE DATABASE telegraf_system_v1
 > USE telegraf_system_v1
@@ -59,7 +62,7 @@ $ docker run --rm -it influxdb:1.5.2 influx -host <hostname>
 ## 2-A. Ansible
 
 ```bash
-$ ansible-playbook -i inventories/{{name}}/ -e zone={{zone}} install-dcos-grafana.yml
+$ ansible-playbook -i inventories/platform/ -e zone=a install-dcos-grafana.yml
 ```
 
 ## 2-B. Manual
@@ -75,7 +78,7 @@ $
 ## 3-A. Ansible
 
 ```bash
-$ ansible-playbook -i inventories/{{name}}/ -e zone={{zone}} install-dcos-telegraf-consumer.yml
+$ ansible-playbook -i inventories/platform/ -e zone=a install-dcos-telegraf-consumer.yml
 ```
 
 ## 3-B. Manual
