@@ -2,10 +2,10 @@
 
 ```bash
 # create aws ec2 instances
-$ ansible-playbook -i inventories/{role}/ -e zone={zone} ec2-dcos-jenkins-master.yml
+$ ansible-playbook -i inventories/platform/ -e zone=a ec2-dcos-jenkins-master.yml
 
 # install jenkins master
-$ ansible-playbook -i inventories/{role}/ -e zone={zone} install-dcos-jenkins-master.yml
+$ ansible-playbook -i inventories/platform/ -e zone=a install-dcos-jenkins-master.yml
 ```
 
 ---
@@ -52,4 +52,4 @@ $ ansible-playbook -i inventories/{role}/ -e zone={zone} install-dcos-jenkins-ma
 >     * {{ key name }}
 >   * press Launch Instance
 
-## B-2. Install 
+## B-2. Install
